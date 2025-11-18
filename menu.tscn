@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3 uid="uid://ceqbp1js1krhr"]
+
+[ext_resource type="PackedScene" uid="uid://cptrhkwddbe2d" path="res://Lobby/lobby.tscn" id="1_lti8b"]
+
+[node name="Menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Lobby" parent="." instance=ExtResource("1_lti8b")]
+layout_mode = 1

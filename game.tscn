@@ -1,0 +1,179 @@
+[gd_scene load_steps=9 format=3 uid="uid://u3nxqvv1laka"]
+
+[ext_resource type="Script" uid="uid://cktiryyt6182l" path="res://game.gd" id="1_fc0e3"]
+[ext_resource type="Script" uid="uid://clupmhijkf17v" path="res://addons/snake.gd" id="1_wtcfe"]
+[ext_resource type="Script" uid="uid://bryvwlufqam4n" path="res://map.gd" id="2_0e48y"]
+[ext_resource type="Script" uid="uid://bqaqqrs42eudv" path="res://mouse.gd" id="3_epypp"]
+
+[sub_resource type="Animation" id="Animation_fc0e3"]
+resource_name = "Snake_win"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("UI/Label:text")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["Snake Win"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("UI/Label:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.6, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("UI/Label:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.6, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -460), Vector2(0, 0), Vector2(0, 460)]
+}
+
+[sub_resource type="Animation" id="Animation_7jktm"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("UI/Label:text")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["Snake Win"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("UI/Label:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("UI/Label:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -460)]
+}
+
+[sub_resource type="Animation" id="Animation_ryrav"]
+resource_name = "Mice_win"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("UI/Label:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -460), Vector2(0, 0), Vector2(0, 460)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("UI/Label:text")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["Mice Win"]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("UI/Label:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.6, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_eow3j"]
+_data = {
+&"Mice_win": SubResource("Animation_ryrav"),
+&"RESET": SubResource("Animation_7jktm"),
+&"Snake_win": SubResource("Animation_fc0e3")
+}
+
+[node name="game" type="Node2D"]
+script = ExtResource("1_fc0e3")
+
+[node name="map" type="Node2D" parent="."]
+script = ExtResource("2_0e48y")
+
+[node name="snake" type="Node2D" parent="."]
+script = ExtResource("1_wtcfe")
+bot = true
+
+[node name="mouse" type="Node2D" parent="."]
+script = ExtResource("3_epypp")
+bot = true
+
+[node name="mouse2" type="Node2D" parent="."]
+script = ExtResource("3_epypp")
+bot = true
+
+[node name="mouse3" type="Node2D" parent="."]
+script = ExtResource("3_epypp")
+bot = true
+
+[node name="Anim_win" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_eow3j")
+}
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Control" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+
+[node name="Label" type="Label" parent="UI"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -460.0
+offset_bottom = -460.00012
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.06666667, 0.6313726, 0.08235294, 1)
+theme_override_font_sizes/font_size = 192
+text = "Snake Win"
+horizontal_alignment = 1
+vertical_alignment = 1
